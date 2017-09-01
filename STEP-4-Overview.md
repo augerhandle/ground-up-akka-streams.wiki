@@ -8,7 +8,7 @@ IMHO this helps in two ways.
 1. It clarifies the types of the stream elements as the data work their way down the pipe. It is possible for the type of the data to change as you process them, and we clarify the by explicitly annotating the types.
 1. It makes the types of the so-called materialized results explicit. I found this concept extremely difficult to understand until I finally worked with fully declared types, because in the code from the previous step, the notion of a materialized result is (frankly) *invisible*. How can you learn something that you don't see!?
 
-I confess, you do not need to understand materialized results to understand this particular code. But in the next step you will. And by having shown where these materialized types are exposed in the types of the various objects, it'll be easier to explain what the heck materialized results are. (So be patient; we'll get there.)
+I confess, you do not need to understand materialized results to understand the stream in this particular example. But in the next step you will. By having revealed these materialized types explicitly in the types, it'll be easier to explain what the heck materialized results are in the first place. (Be patient; we'll get there.)
 
 # The Code
 
