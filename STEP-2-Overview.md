@@ -28,7 +28,7 @@ object MainApp extends App {
   }
 }
 ```
-So here you see it all: the logging, the creation of an `ActorSystem` and the delection of a newly created `Runner` instance.
+So here you see it all: the logging, the creation of an `ActorSystem` and the delegation to a newly created `Runner` instance.
 
 The `Runner` class is simple. 
 
