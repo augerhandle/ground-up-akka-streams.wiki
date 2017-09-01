@@ -59,14 +59,13 @@ The `run()` method is where we construct and run the stream. It looks like this.
 ```
 There are three phases to this code.
 
-* _pieces_ : Create the various components in the stream (the `Source`, the `Flow`s and the `Sink`).
-* _glue_ : Stitch the pieces together using the `via()` and `to()` methods. 
-* _execution_ : running the stream (It's only at this point that you need an `ActorMaterializer`.)
+* create the _pieces_ : a `Source`, a `Sink`, and a bunch of `Flow`s. Think of these as *building blocks* that you may use to compose your stream.
+* _glue_ the pieces together: in this case using the `via()` and `to()` methods.
+* _run_ the stream : By calling `run()` (or one of the various similar Akka Stream methods), you *materialize* the stream; you *bring it into existence*; you start the data flowing downstream from the source, thru the various flows, and finally into the sink.
 
-Many introductions to Akka Streams condense all of this into a single, combined step. I find it easier to understand how the API works by keeping those steps explicitly separate. The story I tell myself goes something like this...
+Many introductions to Akka Streams condense all of this into a single, combined step. I find it easier to understand how the API works by keeping those steps explicitly separate. 
 
-* A stream always begins with data. That's what a `Source` does. So create one of those!
-* To do anything useful, you need to *process* that data that are streaming. Akka Streams allows you to connect several (simple?) processing steps. These are called `Flow`s. Decompose what you need to do into a bunch of those!
-* 
-* 
+Now I confess, there's a lot going on here, and understanding exactly what is going on requires understanding what the *types* of the objects are. Yet, this code is using Scala's type interference to hide the types. 
+
+In the next step, we'll look at the underlying types.
 
