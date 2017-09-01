@@ -1,8 +1,13 @@
-`ground-up-akka-streams`
+# `ground-up-akka-streams`
 
 This repo consists of a set of branches that incrementally introduce the Akka streams API. The branches make very small, incremental changes to the code to introduce topics one step at a time. It all starts with a simple hello-world kind of app.
 
-The steps are documented on the following pages.
+# The Steps
+
+This wiki introduces Akka streams in small (tiny?) steps. Each step is in its own branch. The `README.md` file is updated for each branch, so you might find it sufficient to browse the steps by reading that file for each branch.
+
+On the other hand, this wiki gives a bit more verbose description of each of the steps. You can find those descriptions on the following pages.
+
 * [[STEP-1|STEP 1 Overview]]
 * STEP-2
 * STEP-3
