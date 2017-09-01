@@ -47,18 +47,18 @@ def run()
 * The second (`NotUsed` in this case) is the type of the result returned by the source.
 
 Wait. What? There's a difference between the data emitted by the source and a result returned by the source!?
-Yes, there's a difference. The job of the source is to churn out data. But the source itself is an object, and it might very well have internal state that it needs to expose to you in order for you to use it appropriately. This internal state is made available by the so-called materialized result of the source. In this case, our source is so ridiculously simple (just a set of integers) that the source does not in fact have any useful state to give us. So the type of the materialized result is `NotUsed`.
+Yes, there's a difference. The job of the source is to churn out data. Complex sources might need to provide you an interface to control them. In this case, our source is so ridiculously simple (just a set of integers) that there is nothing to control, so the type of the materialized result is `NotUsed`.
 
 `Flow` is a generic type. It has three type parameters.
 * The first is the type of the incoming stream of data items.
 * The second is the type of the outgoing stream of data items.
-* The last is the type of the result returned by the flow -- the type of the materialized result returned by the flow component.
+* The last is the type of the materialized result returned by the flow component.
 
-In our code, we create three flows. Two of them map from integers to integers, but the third one maps from integers to doubles. 
+In our code, we create three flows. Two of them map from integers to integers, but the third one maps from integers to doubles. None of them can be controlled, so the type of the materialized result returned by all three flows is `NotUsed`.
 
 `Sink` is a generic type . It has two type parameters.
 * The first is the type of the incoming stream of data items. These are the data that are going to be *swallowed* by the sink.
-* The second is type of the materialized result returned by the sink object, `Future[Done]` in this case. (We will explore more details of `Future[Done]` in subsequent steps. So don't sweat it, now.
+* The second is type of the materialized result returned by the sink object, `Future[Done]` in this case. (We will explore more details of `Future[Done]` in subsequent steps. So don't sweat it, now.)
 
 ## RunnableGraphs
 
@@ -66,7 +66,7 @@ When we stitch together our components, the type of the result is a `RunnableGra
 
 # `run()` has a return result!?
 
-One thing that is different in the line of code that runs the graph in this step (as compared to the previous step) is that we're now explicitly capturing a value returned by the method. In the previous step, we just ignored it.
+One thing that is different in the line of code that runs the graph in this step (as compared to the previous step) is that we're now explicitly capturing a value returned by the method. 
 
 In fact, for this particular graph, there is no useful information returned by the `run()` method. So we could have left it off. But there are circumstances where we want (indeed must have) a result result. And if all you know about `run()` is that it runs things, and you don't realize it returns a result, then... well, you only have half the story.
 
