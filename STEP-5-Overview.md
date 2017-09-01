@@ -31,13 +31,13 @@ There are a few things about this code that we did not explain in the previous s
 
 ## In this step
 
-In this step, the sink does a little bit of analysis and results some results of that analysis.
+In this step, the sink does a little bit of analysis and generates final results of that analysis.
 
 * It just logged the incoming `Double` data stream.
 * After that, the values are effectively dropped. Nothing else happens to them, and they *disappear*.
 
 
-Here's is the relevant code from the previous step.
+Here's is the relevant code.
 
 ``` scala
     val sink   : Sink[Double, Future[Double]] = Sink.fold[Double,Double](0.0)( updateRunningSum )
