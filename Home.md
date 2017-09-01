@@ -15,6 +15,6 @@ This wiki introduces Akka streams in small (tiny?) steps. Each step is in its ow
 On the other hand, this wiki gives a bit more verbose description of each of the steps. You can find those descriptions on the following pages.
 
 * [[STEP-1|STEP 1 Overview]]
-* STEP-2
-* STEP-3
-* STEP-4
+* [[STEP-2|STEP 2 Overview]]
+* [[STEP-3|STEP 3 Overview]]
+* [[STEP-4|STEP 4 Overview]]
