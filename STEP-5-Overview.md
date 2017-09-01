@@ -33,23 +33,24 @@ There are a few things about this code that we did not explain in the previous s
 
 In this step, the sink does a little bit of analysis and generates final results of that analysis.
 
-* It just logged the incoming `Double` data stream.
-* After that, the values are effectively dropped. Nothing else happens to them, and they *disappear*.
+* It updates a running sum of the data coming into the sink.
+* It logs the update of the running sum as each item arrives.
+* When the sink terminates (when the last stream items arrives), the running sum is the *result* of the sink.
 
 
 Here's is the relevant code.
 
 ``` scala
-    val sink   : Sink[Double, Future[Double]] = Sink.fold[Double,Double](0.0)( updateRunningSum )
-```
-where instead of encoding what could be a lambda directly in this line of code, we instead have factored that logic into a separate method, `updateRunningSum`. (This is only for readability.) That method calculates a running some of all the data items coming into the sink and logs each of the updates to that running sum. (The logging is not essential to the sink, obviously, but it does allow us to display each step in order to verify that the final sum is indeed correct..)
+    val sink   : Sink[Double, Future[Double]] = Sink.fold[Double,Double](0.0)( (sum, x) => updateRunningSum(sum,x) )
 
-``` scala
-  def updateRunningSum( initialRunningSum : Double, newItem : Double ) : Double =
-  {
-    val updatedRunningSum : Double = initialRunningSum + newItem
-    log.debug( s"${initialRunningSum} + ${newItem} = ${updatedRunningSum}" )
-
-    updatedRunningSum
-}
 ```
+Let's dissect this.
+
+* In this step, the value of `sink` is created from the sink *factory*, `fold`. (I will not explain *folds* here. Suffice it to say that this sink is *folding over* the incoming stream values.)
+* That factory method is parameterized by a the initial fold accumulator, which in this case is the 0.0 (the running summ is initially zero).
+* That factory method is also parameterized by a lambda.
+* The purpose of that lambda is to tell the sink what to do during each step in the fold. 
+* In this case, the lambda is similar to all fold logic. Its inputs are the current value of the accumulator (ie, running sum) and the newly arriving stream item, `x`. It added the incoming value to the incoming accumulator and returns the updated accumulator (the updated running sum). For readability, the details of this update are factored into a separate method, `updateRunningSum`, so we can log some info so we can see each item as it arrives to satisfy ourselves that the final running sum is indeed correct.
+* Finally, the specific *type* of the sink here is `Sink[Double, Future[Double]]`. The first type parameter, specifies the expected type of the items arriving in the sink. The second type parameters `Future[Double]` specifies the type of the *materialized result* returned by the sink -- the sink's final result that is generated when the stream is finished running. In this case, our fold returns a `Double` running sum, but the folding sink always returns the final result wrapped in a `Future` to allow for sink logic that takes an indeterminate amount of time.
+
+
