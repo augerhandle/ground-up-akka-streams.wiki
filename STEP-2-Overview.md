@@ -8,6 +8,7 @@ In this step, we take a tiny step forward. We add the following things to our ap
 
 # The Code
 
+## The main application
 The main application now looks like this.
 
 ``` scala
@@ -30,11 +31,15 @@ object MainApp extends App {
 ```
 So here you see it all: the logging, the creation of an `ActorSystem` and the delegation to a newly created `Runner` instance.
 
+## Terminating a running actor system
+
 On note about this main app is worth pointing out: the call to `actorSystem.terminate()` is needed in order to shut the application down. Without this call, the application will sit and happily wait forever for the `ActorSystem` to terminate, which it will never do. So instead of forcing you to explicitly abort the program (eg, Cntl-C), we call the `terinate()` method, since all the action is over by the time `run()` returns. 
 
 It is not our objective to discuss this aspect of the Akka ecosystem, but ... well, there you have it.
 
-The `Runner` class is simple. 
+## The `Runner` class
+
+The `Runner` class is where we will do most of our work. It is simple, but it will grow in the next few steps.
 
 ``` scala
 class Runner( actorSystem : ActorSystem ) {
