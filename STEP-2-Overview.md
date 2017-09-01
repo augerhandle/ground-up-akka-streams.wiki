@@ -33,7 +33,9 @@ So here you see it all: the logging, the creation of an `ActorSystem` and the de
 
 ## Terminating a running actor system
 
-One note about this main app is worth pointing out: the call to `actorSystem.terminate()` is needed in order to shut the application down. Without this call, the application will sit and happily wait forever for the `ActorSystem` to terminate, which it will never do. So instead of forcing you to explicitly abort the program (eg, Cntl-C), we call the `terinate()` method, since all the action is over by the time `run()` returns. 
+One thing about this main app is worth pointing out: the call to `actorSystem.terminate()` is needed in order to shut the application down. Without this call, the application will sit and wait forever for the `ActorSystem` to terminate, which it will never do. 
+
+So instead of forcing you to explicitly abort the program (eg, Cntl-C), we call the `terminate()` method, since all the action is over by the time `run()` returns. 
 
 It is not our objective to discuss this aspect of the Akka ecosystem, but ... well, there you have it.
 
