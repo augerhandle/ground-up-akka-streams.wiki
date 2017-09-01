@@ -47,7 +47,7 @@ Here's is the relevant code.
 Let's dissect this.
 
 * In this step, the value of `sink` is created from the sink *factory*, `fold`. (I will not explain *folds* here. Suffice it to say that this sink is *folding over* the incoming stream values.)
-* That factory method is parameterized by a the initial fold accumulator, which in this case is the 0.0 (the running summ is initially zero).
+* That factory method is parameterized by a the initial fold accumulator, which in this case is the 0.0 (the initial value of the running sum).
 * That factory method is also parameterized by a lambda.
 * The purpose of that lambda is to tell the sink what to do during each step in the fold. 
 * In this case, the lambda is similar to all fold logic. Its inputs are the current value of the accumulator (ie, running sum) and the newly arriving stream item, `x`. It added the incoming value to the incoming accumulator and returns the updated accumulator (the updated running sum). For readability, the details of this update are factored into a separate method, `updateRunningSum`, so we can log some info so we can see each item as it arrives to satisfy ourselves that the final running sum is indeed correct.
