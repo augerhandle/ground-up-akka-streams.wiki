@@ -8,3 +8,10 @@ Still, this repo is presenting this stuff from the *ground up*. This branch repr
 
 The app code is in `MainApp.scala` and looks like this:
 
+``` scala
+object MainApp extends App {
+  lazy val greeting: String = "hello"
+
+  println(greeting)
+}
+```
