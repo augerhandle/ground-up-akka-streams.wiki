@@ -24,7 +24,7 @@ There are a few things about this code that we did not explain in the previous s
 * That factory method is parameterized by a lambda 
 * The purpose of that lambda is to tell the sink what to do with each item in the stream. 
 * In this case, the lambda takes its `Double` input `x`, calls `log.info()` to display some information about `x` (no fireworks, here).
-* The behavior of the sink returned by `foreach` is that each data item is then *thrown away* after the lambda is called. (The lambda is the last stage in thegraph where anything can be done with the iterms in the stream.) 
+* The behavior of the sink returned by `foreach` is that each data item is then *thrown away* after the lambda is called. (The lambda is the last stage in the graph where anything can be done with the items in the stream.) 
 * Finally, the specific *type* of the sink here is `Sink[Double, Future[Done]]`. The first type parameter, specifies the expected type of the items arriving in the sink. The second type parameters `Future[Done]` specified the type of the *materialized result* returned by the sink -- the sink's final result that is generated when the stream is finished running. 
 
 `foreach` and other sink factory methods are documented on [this page](http://doc.akka.io/api/akka/current/akka/stream/scaladsl/Sink$.html).
