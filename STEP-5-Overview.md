@@ -1,6 +1,6 @@
 # Intro
 
-In this step, we update the stream very slightly to illustrate a few things about *materialized results*. My objective is primarily to explain the materialized results concept, and the code changes are motivated primarily by that. In particular, the *sink* does something different in this step.
+In this step, we update the stream very to illustrate a few things about *materialized results*. My objective is primarily to explain the concept. The code changes are motivated by that. In particular, the *sink* does something different in this step. The change in our choice of sink will help clarify this notion of *materialized results*.
 
 # Talking a bit about `Sink`s
 
