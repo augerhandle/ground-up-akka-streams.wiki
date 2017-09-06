@@ -31,8 +31,7 @@ There are a few things about this code that we did not explain in the previous s
 
 ## In this step
 
-In this step, the sink does a little bit of analysis and generates final results of that analysis.
-
+In this step, the sink actually does something.
 * It updates a running sum of the data coming into the sink.
 * It logs the update of the running sum as each item arrives.
 * When the sink terminates (when the last stream items arrives), the running sum is the *result* of the sink.
