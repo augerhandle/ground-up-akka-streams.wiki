@@ -40,12 +40,12 @@ In this step, the sink actually does something.
 Here's is the relevant code.
 
 ``` scala
-    val sink   : Sink[Double, Future[Double]] = Sink.fold[Double,Double](0.0)( (sum, x) => updateRunningSum(sum,x) )
+val sink: Sink[Double, Future[Double]] = Sink.fold[Double,Double](0.0)( (sum, x) => updateRunningSum(sum,x) )
 
 ```
 Let's dissect this.
 
-* In this step, the value of `sink` is created from the sink *factory*, `fold`. (I will not explain *folds* here. Suffice it to say that this sink is *folding over* the incoming stream values.)
+* The value of `sink` is created from the sink factory, `fold`. (I will not explain *folds* here. Suffice it to say that this sink is *folding over* the incoming stream values.)
 * That factory method is parameterized by a the initial fold accumulator, which in this case is the 0.0 (the initial value of the running sum).
 * That factory method is also parameterized by a lambda.
 * The purpose of that lambda is to tell the sink what to do during each step in the fold. 
