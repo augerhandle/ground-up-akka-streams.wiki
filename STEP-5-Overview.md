@@ -15,7 +15,7 @@ In the previous step, the sink was not terribly useful.
 Here's is the relevant code from the previous step.
 
 ``` scala
-    val sink   : Sink[Double, Future[Done]] = Sink.foreach[Double]( x => log.info( s"x=${x}" ))
+val sink : Sink[Double, Future[Done]] = Sink.foreach[Double]( x => log.info( s"x=${x}" ))
 ```
 
 There are a few things about this code that we did not explain in the previous step. Let's do it now. 
